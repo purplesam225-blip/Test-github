@@ -1,0 +1,5 @@
+{
+  "name": "School Lost & Found",
+  "description": "A web application for students to register lost items and find owners for found items.",
+  "requestFramePermissions": []
+}
