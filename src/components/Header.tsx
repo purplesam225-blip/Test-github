@@ -14,7 +14,7 @@ export default function Header({ activeTab, setActiveTab }: HeaderProps) {
             <div className="bg-blue-600 p-1.5 rounded-lg">
               <Search className="w-5 h-5 text-white" />
             </div>
-            <h1 className="text-xl font-bold text-slate-900 tracking-tight">School Lost & Found</h1>
+            <h1 className="text-xl font-bold text-slate-900 tracking-tight">학교 분실물 센터</h1>
           </div>
           
           <nav className="flex space-x-1 sm:space-x-4">
@@ -26,7 +26,7 @@ export default function Header({ activeTab, setActiveTab }: HeaderProps) {
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
-              Lost Items
+              분실물
             </button>
             <button
               onClick={() => setActiveTab('found')}
@@ -36,7 +36,7 @@ export default function Header({ activeTab, setActiveTab }: HeaderProps) {
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
-              Found Items
+              습득물
             </button>
             <button
               onClick={() => setActiveTab('create')}
@@ -47,8 +47,8 @@ export default function Header({ activeTab, setActiveTab }: HeaderProps) {
               }`}
             >
               <PlusCircle className="w-4 h-4" />
-              <span className="hidden sm:inline">Post Item</span>
-              <span className="sm:hidden">Post</span>
+              <span className="hidden sm:inline">등록하기</span>
+              <span className="sm:hidden">등록</span>
             </button>
           </nav>
         </div>

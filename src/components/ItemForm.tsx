@@ -35,13 +35,13 @@ export default function ItemForm({ onSuccess, onCancel }: ItemFormProps) {
       });
 
       if (!response.ok) {
-        throw new Error('Failed to create item');
+        throw new Error('물건 등록에 실패했습니다');
       }
 
       const newItem = await response.json();
       onSuccess(newItem);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
+      setError(err instanceof Error ? err.message : '오류가 발생했습니다');
     } finally {
       setLoading(false);
     }
@@ -54,7 +54,7 @@ export default function ItemForm({ onSuccess, onCancel }: ItemFormProps) {
 
   return (
     <div className="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-sm border border-slate-200">
-      <h2 className="text-2xl font-bold text-slate-900 mb-6">Post a New Item</h2>
+      <h2 className="text-2xl font-bold text-slate-900 mb-6">새 물건 등록</h2>
       
       {error && (
         <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6">
@@ -65,7 +65,7 @@ export default function ItemForm({ onSuccess, onCancel }: ItemFormProps) {
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-1">
-            Type
+            유형
           </label>
           <div className="flex gap-4">
             <label className="flex items-center">
@@ -77,7 +77,7 @@ export default function ItemForm({ onSuccess, onCancel }: ItemFormProps) {
                 onChange={handleChange}
                 className="w-4 h-4 text-blue-600 border-slate-300 focus:ring-blue-500"
               />
-              <span className="ml-2 text-slate-700">Lost Item</span>
+              <span className="ml-2 text-slate-700">분실물</span>
             </label>
             <label className="flex items-center">
               <input
@@ -88,14 +88,14 @@ export default function ItemForm({ onSuccess, onCancel }: ItemFormProps) {
                 onChange={handleChange}
                 className="w-4 h-4 text-blue-600 border-slate-300 focus:ring-blue-500"
               />
-              <span className="ml-2 text-slate-700">Found Item</span>
+              <span className="ml-2 text-slate-700">습득물</span>
             </label>
           </div>
         </div>
 
         <div>
           <label htmlFor="title" className="block text-sm font-medium text-slate-700 mb-1">
-            Title
+            제목
           </label>
           <input
             type="text"
@@ -104,14 +104,14 @@ export default function ItemForm({ onSuccess, onCancel }: ItemFormProps) {
             required
             value={formData.title}
             onChange={handleChange}
-            placeholder="e.g., Blue Backpack, iPhone 13"
+            placeholder="예: 파란색 가방, 아이폰 13"
             className="w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm px-4 py-2 border"
           />
         </div>
 
         <div>
           <label htmlFor="description" className="block text-sm font-medium text-slate-700 mb-1">
-            Description
+            설명
           </label>
           <textarea
             id="description"
@@ -119,7 +119,7 @@ export default function ItemForm({ onSuccess, onCancel }: ItemFormProps) {
             rows={4}
             value={formData.description}
             onChange={handleChange}
-            placeholder="Describe the item in detail..."
+            placeholder="물건에 대해 자세히 설명해주세요..."
             className="w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm px-4 py-2 border"
           />
         </div>
@@ -127,7 +127,7 @@ export default function ItemForm({ onSuccess, onCancel }: ItemFormProps) {
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           <div>
             <label htmlFor="location" className="block text-sm font-medium text-slate-700 mb-1">
-              Location
+              위치
             </label>
             <input
               type="text"
@@ -135,14 +135,14 @@ export default function ItemForm({ onSuccess, onCancel }: ItemFormProps) {
               name="location"
               value={formData.location}
               onChange={handleChange}
-              placeholder="e.g., Library, Gym"
+              placeholder="예: 도서관, 체육관"
               className="w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm px-4 py-2 border"
             />
           </div>
 
           <div>
             <label htmlFor="date" className="block text-sm font-medium text-slate-700 mb-1">
-              Date
+              날짜
             </label>
             <input
               type="date"
@@ -157,7 +157,7 @@ export default function ItemForm({ onSuccess, onCancel }: ItemFormProps) {
 
         <div>
           <label htmlFor="contact" className="block text-sm font-medium text-slate-700 mb-1">
-            Contact Info
+            연락처
           </label>
           <input
             type="text"
@@ -165,7 +165,7 @@ export default function ItemForm({ onSuccess, onCancel }: ItemFormProps) {
             name="contact"
             value={formData.contact}
             onChange={handleChange}
-            placeholder="Email or Phone Number"
+            placeholder="이메일 또는 전화번호"
             className="w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm px-4 py-2 border"
           />
         </div>
@@ -176,14 +176,14 @@ export default function ItemForm({ onSuccess, onCancel }: ItemFormProps) {
             onClick={onCancel}
             className="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
           >
-            Cancel
+            취소
           </button>
           <button
             type="submit"
             disabled={loading}
             className="px-4 py-2 text-sm font-medium text-white bg-blue-600 border border-transparent rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {loading ? 'Posting...' : 'Post Item'}
+            {loading ? '등록 중...' : '등록하기'}
           </button>
         </div>
       </form>

@@ -21,10 +21,10 @@ const ItemCard: React.FC<ItemCardProps> = ({ item, onStatusChange }) => {
               ? 'bg-red-100 text-red-800' 
               : 'bg-emerald-100 text-emerald-800'
           }`}>
-            {isLost ? 'Lost' : 'Found'}
+            {isLost ? '분실' : '습득'}
           </span>
           <span className="text-xs text-slate-500">
-            {format(new Date(item.created_at), 'MMM d, yyyy')}
+            {format(new Date(item.created_at), 'yyyy년 M월 d일')}
           </span>
         </div>
         
@@ -39,11 +39,11 @@ const ItemCard: React.FC<ItemCardProps> = ({ item, onStatusChange }) => {
         <div className="space-y-2 mb-4">
           <div className="flex items-center text-sm text-slate-500">
             <MapPin className="w-4 h-4 mr-2 text-slate-400" />
-            {item.location || 'Unknown location'}
+            {item.location || '위치 미상'}
           </div>
           <div className="flex items-center text-sm text-slate-500">
             <Calendar className="w-4 h-4 mr-2 text-slate-400" />
-            {item.date ? format(new Date(item.date), 'MMM d, yyyy') : 'Date unknown'}
+            {item.date ? format(new Date(item.date), 'yyyy년 M월 d일') : '날짜 미상'}
           </div>
           {item.contact && (
             <div className="flex items-center text-sm text-slate-500">
@@ -57,12 +57,12 @@ const ItemCard: React.FC<ItemCardProps> = ({ item, onStatusChange }) => {
           {isResolved ? (
             <div className="flex items-center text-emerald-600 text-sm font-medium">
               <CheckCircle className="w-4 h-4 mr-1.5" />
-              Resolved
+              해결됨
             </div>
           ) : (
             <div className="flex items-center text-amber-600 text-sm font-medium">
               <AlertCircle className="w-4 h-4 mr-1.5" />
-              Open
+              진행중
             </div>
           )}
           
@@ -74,7 +74,7 @@ const ItemCard: React.FC<ItemCardProps> = ({ item, onStatusChange }) => {
                 : 'text-blue-600 hover:bg-blue-50 bg-white border border-blue-200'
             }`}
           >
-            Mark as {isResolved ? 'Open' : 'Resolved'}
+            {isResolved ? '진행중으로 변경' : '해결됨으로 변경'}
           </button>
         </div>
       </div>

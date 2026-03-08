@@ -27,12 +27,12 @@ export default function App() {
     try {
       const response = await fetch(`/api/items?type=${activeTab}`);
       if (!response.ok) {
-        throw new Error('Failed to fetch items');
+        throw new Error('목록을 불러오지 못했습니다');
       }
       const data = await response.json();
       setItems(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
+      setError(err instanceof Error ? err.message : '오류가 발생했습니다');
     } finally {
       setLoading(false);
     }
@@ -49,7 +49,7 @@ export default function App() {
       });
 
       if (!response.ok) {
-        throw new Error('Failed to update status');
+        throw new Error('상태 업데이트 실패');
       }
 
       setItems((prev) =>
@@ -57,7 +57,7 @@ export default function App() {
       );
     } catch (err) {
       console.error(err);
-      alert('Failed to update status');
+      alert('상태 업데이트 실패');
     }
   };
 
@@ -80,10 +80,10 @@ export default function App() {
           <>
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold text-slate-900">
-                {activeTab === 'lost' ? 'Lost Items' : 'Found Items'}
+                {activeTab === 'lost' ? '분실물 목록' : '습득물 목록'}
               </h2>
               <span className="text-sm text-slate-500">
-                Showing {items.length} {items.length === 1 ? 'item' : 'items'}
+                총 {items.length}개의 항목
               </span>
             </div>
 
@@ -101,12 +101,12 @@ export default function App() {
               </div>
             ) : error ? (
               <div className="text-center py-12 bg-white rounded-xl border border-red-200">
-                <p className="text-red-600 mb-2">Error loading items</p>
+                <p className="text-red-600 mb-2">목록을 불러오는 중 오류가 발생했습니다</p>
                 <button 
                   onClick={fetchItems}
                   className="text-blue-600 hover:underline text-sm"
                 >
-                  Try again
+                  다시 시도
                 </button>
               </div>
             ) : items.length === 0 ? (
@@ -122,17 +122,17 @@ export default function App() {
                     </svg>
                   )}
                 </div>
-                <h3 className="text-lg font-medium text-slate-900 mb-1">No items found</h3>
+                <h3 className="text-lg font-medium text-slate-900 mb-1">등록된 물건이 없습니다</h3>
                 <p className="text-slate-500 mb-6">
                   {activeTab === 'lost' 
-                    ? "No lost items reported yet." 
-                    : "No found items reported yet."}
+                    ? "아직 등록된 분실물이 없습니다." 
+                    : "아직 등록된 습득물이 없습니다."}
                 </p>
                 <button
                   onClick={() => setActiveTab('create')}
                   className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700"
                 >
-                  Post a new item
+                  새 물건 등록하기
                 </button>
               </div>
             ) : (
